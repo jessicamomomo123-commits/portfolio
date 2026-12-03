@@ -1,0 +1,6 @@
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('CourierPrime-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+:root { --portfolio-type: 'Courier Prime', 'Courier New', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; }

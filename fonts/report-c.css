@@ -1,0 +1,11 @@
+@font-face {font-family:ReportBookman;src:url(Bookman.woff);font-style:italic;font-display:swap}
+@font-face {font-family:ReportRoman;src:url(Roman.woff);font-display:swap}
+@font-face {font-family:ReportSong;src:url(Song.woff);font-display:swap}
+@font-face {font-family:ReportSong;src:url(SongBold.woff);font-weight:700;font-display:swap}
+main.case-study {--serif:ReportRoman,ReportSong,serif;--title:ReportBookman,Georgia,ReportSong,serif;font:400 1.0625rem/1.7 var(--serif);letter-spacing:normal}
+main.case-study h1 {font:italic 400 clamp(3.5rem,8vw,7.25rem)/1.05 var(--title);letter-spacing:-.025em}
+main.case-study h2, main.case-study h3 {font:700 clamp(1.6rem,2.8vw,2.45rem)/1.3 ReportSong,serif;letter-spacing:-.02em}
+main.case-study h3 {font-size:1.35rem}
+main.case-study :is(h2,h3) :is(em,i) {font:italic 400 .78em/1.22 var(--title);letter-spacing:-.015em}
+main.case-study section p {font-family:var(--serif);font-size:1.0625rem;line-height:1.7;margin-block:0 1em}
+main.case-study figcaption {font:400 .9375rem/1.5 var(--serif)}

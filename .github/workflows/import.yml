@@ -1,0 +1,71 @@
+name: Import portfolio assets
+on: push
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.event.head_commit.message == 'Import portfolio pages and verified assets'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy and verify original portfolio assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          while read -r hash path; do
+            mkdir -p "$(dirname "$path")"
+            curl -fsSL --retry 3 --max-time 90 "https://siyi-lin-marketing-portfolio.foggytide514.chatgpt.site/$path" -o "$path"
+            test "$(git hash-object "$path")" = "$hash"
+          done <<'FILES'
+          deae371c51c2e574043cde92d9afd831e973541e comme-moi/fitting.webp
+          4f5e8005278aabd7806f8b5ebb5fcb078b537ff3 comme-moi/guest-sheet.png
+          8e7545eaa01c3b5a5dd3aab49073c5acab061f69 comme-moi/lineup.webp
+          3ae13c98e762222190b444b61efd4f436655f05e comme-moi/looks.webp
+          d35e7f7f941db5e2e355d0cbdc7246a92457de76 comme-moi/packing.webp
+          5d951357f29fb06d0250d1b72101e56e5fe1615a comme-moi/portrait.webp
+          323fcca5c6a45d77ea5f86b31221b2569e22a406 comme-moi/runway.webp
+          5d67e4c061460eb936da8a2f852e6588f39f7bb8 comme-moi/sample-desk.jpg
+          56724daea68c1da49bda71ff818efaae952d8883 comme-moi/studio.webp
+          87eb7dfeca4d0933cd1c30c0b7d002f8217fb786 comme-moi/team.webp
+          c13e52d07ab88c4e8b88a66a72bfa4b3a72cb6d0 comme-moi/teaser.webp
+          1702165fad983020a5ffdd98a37662581ddc7fb3 films/0.webp
+          c9023fd8e962aefd741070ca83cf2ca746f17786 films/1.webp
+          271fbed6448787782f8e8d20d810736f70f63855 films/2.webp
+          f722579d0f4192e8200b271e178392114946c46d films/3.webp
+          cfc46f3c567117845c00312e8881b9b97560c383 fonts/Bookman.woff
+          2a0f8bde9778bb8c7b3a0ca5d4b4fb041737ef1a fonts/CourierPrime-Regular.ttf
+          7cdc333cb7318c5ce83e53f1b86f23604dafa72c fonts/OFL.txt
+          808bde11a006505160ba89b874291c80809be998 fonts/Roman.woff
+          73210b45d33eff4ecfd7922462a861db1e34d4fb fonts/Song.woff
+          aaa836d6b2fefbd14357b5d3cccfca46303303b4 fonts/SongBold.woff
+          420b42087079f0595edc4809d382e67dc2b31d38 fonts/fonts-noto-cjk-license.txt
+          5f22ef0e895961c286d04830a37c10ca79d93500 fonts/fonts-urw-base35-license.txt
+          95e5a69b8b9a8a1981a677e546b6f178e30e8613 fonts/project-type.css
+          ac53bc2e861b9d3693c95519c1651eb480067bbc fonts/report-c.css
+          87a434090382a9d56899d48727695ada477345a0 fonts/type.css
+          efd8075db1e5a008d670e2618f713a8218a75db8 kantar/benchmark.webp
+          38b79da933ad97b405b218e0b7c2a01138a13cfd kantar/dance-mechanism.webp
+          26c8b29f9f7eb8a0fb16e6d5a6d1ffe984dc305a kantar/office.webp
+          fc16facb609664111fa70facbcbed30f63c53d64 kantar/trends.webp
+          600e2410385a87f5a4b54caa5ce59ab30b954fd4 portfolio-contact-sheet.png
+          90f8d746e56cd6fa6b12f70b306c4b0ed44a5420 portraits/coast.webp
+          c4712a6d89a31343545cea98fcca60a33135d258 portraits/farm.webp
+          d61b76e75f52e5fac0c751e8931ad4d7fce22079 portraits/flower-market.webp
+          42e35ad020284d4434779ffcb3f3679d6c23274f portraits/graduation.webp
+          6f8b45797ddf77d11454a0ee87b8c2526237ab90 portraits/london.webp
+          7edbaac8d4136e8225215d996cc12e80f91210c7 portraits/park.webp
+          70317ed0c28123c3cb5e785feed722e8a26ba79c portraits/red-cap.webp
+          da2bea51037f2f56700541c645f86dcf9ff868d3 portraits/rose.webp
+          b68253e8c1d3ff7bd46aec68cc7b89612f410193 portraits/siyi-lin.svg
+          46a30eee6b90163c0669d1b8e7bdf264aecad355 siyi-lin-resume.pdf
+          42b79e66fffb8316a65362449a930f06c99fe2a5 tiktok-shop/creator-outreach.pdf
+          f357b6baa5748b78211350a13ef23f37f533300c tiktok-shop/outreach.webp
+          9f8b3e662f173ba29d916a1e7a34751ae36336c7 tiktok-shop/stock-and-logistics.pdf
+          c5516b09d075b77894b0ac64fa16f21e3f8d8221 tiktok-shop/video-analysis.pdf
+          a3ed6da311a31a681fe19a6818de7403c50eb333 tiktok-shop/video.webp
+          FILES
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .
+          git commit -m 'Add portfolio images, films covers, fonts and PDFs'
+          git push origin HEAD:main
